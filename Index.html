@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stark Industries: Special Message</title>
+    <style>
+        :root { --pink: #ff4d94; --dark-pink: #ad1457; }
+        body { background-color: #fce4ec; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { background: white; padding: 2.5rem; border-radius: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.05); width: 90%; max-width: 420px; text-align: center; }
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 1.2s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        button { background: var(--pink); color: white; border: none; padding: 14px 28px; border-radius: 50px; cursor: pointer; font-weight: 600; margin: 10px; transition: 0.3s; }
+        .envelope { font-size: 80px; cursor: pointer; display: inline-block; margin-top: 10px; transition: 0.5s; }
+        #cake-img, #no-gif { width: 100%; max-width: 250px; border-radius: 15px; margin-top: 20px; }
+        .message-text { font-size: 1.4rem; color: var(--dark-pink); font-weight: 500; min-height: 120px; display: flex; align-items: center; justify-content: center; }
+        .signature { font-size: 1.1rem; color: var(--dark-pink); margin-top: 25px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container fade-in" id="card">
+        <div id="start-screen">
+            <h2 style="color: var(--dark-pink);">System Online...</h2>
+            <p>Jarvis has something for the bestestestest girl in this universe.</p>
+            <button onclick="startSeq()">Open Message</button>
+        </div>
+        <div id="intro-seq" class="hidden"><div class="message-text" id="display"></div></div>
+        <div id="quest-stage" class="hidden">
+            <h1 style="color: var(--pink);">Wait!</h1>
+            <p>I've made something for you... <br> Do you want to see it?</p>
+            <button onclick="goCeleb()">Yes!</button>
+            <button style="background:#999" onclick="triggerNo()">No</button>
+        </div>
+        <div id="no-stage" class="hidden">
+            <h2 style="color: var(--pink);">tune no kyu kaha 😤</h2>
+            <img id="no-gif" src="https://media.tenor.com/En9_vO_0vS8AAAAM/milk-and-mocha-bear-slingshot.gif">
+            <br><button onclick="backQ()">I'm sorry!</button>
+        </div>
+        <div id="celeb-stage" class="hidden">
+            <div id="interact">
+                <div id="m-step"><p>Shall we set the mood?</p><button onclick="playM()">Play Music</button></div>
+                <div id="d-step" class="hidden"><p>Let's add some magic...</p><button onclick="balloons()">Decorate</button></div>
+                <div id="e-step" class="hidden"><p>You have a final message...</p><div class="envelope" onclick="openE()">✉️</div></div>
+            </div>
+            <div id="reveal" class="hidden">
+                <h1 style="color: var(--pink);">Happy Birthday!</h1>
+                <img id="cake-img" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1000&auto=format&fit=crop">
+                <p style="color: var(--dark-pink); margin-top: 15px;">Wishing you a day as incredible as you are.</p>
+                <div class="signature">~from the boss(irshad)</div>
+            </div>
+        </div>
+    </div>
+    <audio id="player" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <script>
+        const msgs = ["Hi Madam Ji...", "I have a little surprise for you.", "Since today is a special day...", "I wanted to make something unique."];
+        let i = 0;
+        function startSeq() { hide('start-screen'); show('intro-seq'); runT(); }
+        function runT() {
+            const d = document.getElementById('display');
+            if (i < msgs.length) {
+                d.innerText = msgs[i];
+                d.classList.remove('fade-in'); void d.offsetWidth; d.classList.add('fade-in');
+                i++; setTimeout(runT, 2500);
+            } else { hide('intro-seq'); show('quest-stage'); }
+        }
+        function triggerNo() { hide('quest-stage'); show('no-stage'); }
+        function backQ() { hide('no-stage'); show('quest-stage'); }
+        function goCeleb() { hide('quest-stage'); show('celeb-stage'); }
+        function playM() { document.getElementById('player').play(); hide('m-step'); show('d-step'); }
+        function balloons() {
+            for(let j=0; j<20; j++) {
+                setTimeout(() => {
+                    let b = document.createElement('div');
+                    b.style.cssText = `position:fixed; bottom:-50px; left:${Math.random()*95}vw; font-size:30px; animation: floatUp 4s forwards; z-index:5; pointer-events:none;`;
+                    b.innerHTML = '🎈'; document.body.appendChild(b);
+                }, j * 100);
+            }
+            hide('d-step'); show('e-step');
+        }
+        function openE() { hide('interact'); show('reveal'); }
+        function show(id) { const e = document.getElementById(id); e.classList.remove('hidden'); e.classList.add('fade-in'); }
+        function hide(id) { document.getElementById(id).classList.add('hidden'); }
+    </script>
+    <style> @keyframes floatUp { to { transform: translateY(-110vh); } } </style>
+</body>
+</html>
